@@ -1,0 +1,251 @@
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-700.css";
+@import "@fontsource/fraunces/latin-500-italic.css";
+@import "@fontsource/fraunces/latin-600-italic.css";
+
+/* The page builder's theme (--s-*) or section color (--t-*) decides every color here. */
+.pub-dapura,
+.pub-dapura .dp-paper {
+  --dp-bg: var(--s-bg, #fdfaf4);
+  --dp-surface: var(--s-surface, #ffffff);
+  --dp-tint: var(--s-soft, #f5eee2);
+  --dp-ink: var(--s-ink, #2b1c12);
+  --dp-muted: var(--s-muted, #6c594b);
+  --dp-line: var(--s-line, #e5dccd);
+  --dp-line-strong: var(--s-line-strong, #d0c3ae);
+  --dp-primary: var(--s-primary, #c2411c);
+  --dp-primary-hover: var(--s-primary-hover, #a63414);
+  --dp-on: var(--s-on-primary, #ffffff);
+  --dp-accent: var(--s-accent, #c2411c);
+  --dp-accent-soft: var(--s-primary-soft, #faeae4);
+  --dp-second: var(--s-secondary-text, #2c5d3d);
+  --dp-second-soft: var(--s-secondary-soft, #e6f0e8);
+  color: var(--dp-ink);
+}
+
+.pub-dapura .site-tone {
+  --dp-bg: var(--t-bg);
+  --dp-surface: var(--t-card);
+  --dp-tint: var(--t-tint);
+  --dp-ink: var(--t-ink);
+  --dp-muted: var(--t-muted);
+  --dp-line: var(--t-line);
+  --dp-line-strong: color-mix(in srgb, var(--t-ink) 16%, var(--t-line));
+  --dp-primary: var(--t-btn);
+  --dp-primary-hover: color-mix(in srgb, var(--t-btn) 84%, var(--t-ink));
+  --dp-on: var(--t-on);
+  --dp-accent: var(--t-accent);
+  --dp-accent-soft: var(--t-accent-soft);
+  --dp-second: var(--t-second);
+  --dp-second-soft: var(--t-second-soft);
+}
+
+/* Shared components (Photo, Stepper, State) use the admin colors. */
+.pub-dapura,
+.pub-dapura :is(.site-tone, .dp-paper) {
+  --color-leaf: var(--dp-second);
+  --color-leaf-soft: var(--dp-second-soft);
+  --color-surface: var(--dp-surface);
+  --color-line: var(--dp-line);
+  --color-ink: var(--dp-ink);
+  --color-muted: var(--dp-muted);
+}
+
+.pub-dapura .dp-paper {
+  color-scheme: var(--s-scheme, light);
+  background: var(--dp-surface);
+}
+
+.pub-dapura {
+  --dp-kunyit: #d99b26;
+  --dp-kunyit-soft: color-mix(in srgb, var(--dp-kunyit) 16%, var(--dp-surface));
+  --dp-serif: var(--s-display, "Fraunces", Georgia, serif);
+  --dp-sans: var(--s-body, "Figtree", ui-sans-serif, system-ui, sans-serif);
+
+  min-height: 100dvh;
+  background: var(--dp-bg);
+  font-family: var(--dp-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pub-dapura .site-tone + .site-tone {
+  border-top: 1px solid var(--t-line);
+}
+
+.pub-dapura :is(a[href], button:not(:disabled), summary, select, label[for], input[type="checkbox"], input[type="radio"]) {
+  cursor: pointer;
+}
+
+.pub-dapura :is(button:disabled, input:disabled, select:disabled) {
+  cursor: not-allowed;
+}
+
+.pub-dapura :focus-visible {
+  outline: 2.5px solid var(--dp-accent);
+  outline-offset: 2px;
+}
+
+.pub-dapura :is(h1, h2, h3):not(.site-core *),
+.pub-dapura .dp-serif {
+  font-family: var(--dp-serif);
+  font-weight: var(--s-weight, 600);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.pub-dapura .dp-h1 {
+  font-size: calc(clamp(2.6rem, 1.9rem + 2.8vw, 3.9rem) * var(--s-scale, 1));
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.pub-dapura .dp-h2 {
+  font-size: calc(clamp(1.875rem, 1.65rem + 0.9vw, 2.25rem) * var(--s-scale, 1));
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.pub-dapura .dp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--dp-bg) 97%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--dp-line);
+}
+
+.pub-dapura .dp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border-radius: var(--s-radius-btn, 999px);
+  font-family: var(--dp-sans);
+  font-size: 0.925rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pub-dapura .dp-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pub-dapura .dp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pub-dapura .dp-btn-primary {
+  background: var(--dp-primary);
+  color: var(--dp-on);
+  border: 1px solid var(--dp-primary);
+}
+
+.pub-dapura .dp-btn-primary:hover:not(:disabled) {
+  background: var(--dp-primary-hover);
+  border-color: var(--dp-primary-hover);
+}
+
+.pub-dapura .dp-btn-second {
+  background: var(--dp-second);
+  color: var(--dp-second-soft);
+  border: 1px solid var(--dp-second);
+}
+
+.pub-dapura .dp-btn-soft {
+  background: var(--dp-surface);
+  color: var(--dp-ink);
+  border: 1px solid var(--dp-line-strong);
+}
+
+.pub-dapura .dp-btn-soft:hover:not(:disabled) {
+  border-color: var(--dp-ink);
+  background: var(--dp-tint);
+}
+
+.pub-dapura[data-button="garis"] .dp-btn-primary,
+.pub-dapura[data-button="garis"] .dp-btn-primary:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--dp-ink);
+  color: var(--dp-ink);
+}
+
+.pub-dapura[data-button="tebal"] .dp-btn {
+  border: 2px solid var(--dp-ink);
+  box-shadow: 3px 4px 0 var(--dp-ink);
+}
+
+.pub-dapura .dp-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.pub-dapura .dp-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.pub-dapura .dp-card-img {
+  transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pub-dapura .dp-menu-card:hover .dp-card-img {
+  transform: scale(1.04);
+}
+
+/* Restyle Stepper component inside public storefront without changing admin */
+.pub-dapura .dp-stepper-wrap .btn {
+  border-radius: 999px;
+  border-color: var(--dp-line-strong);
+  background: var(--dp-tint);
+  color: var(--dp-ink);
+  font-family: var(--dp-sans);
+  font-weight: 600;
+}
+
+.pub-dapura .dp-stepper-wrap .btn:not(:disabled):hover {
+  border-color: var(--dp-accent);
+  background: var(--dp-accent-soft);
+  color: var(--dp-accent);
+}
+
+.pub-dapura .dp-stepper-wrap > div {
+  border-radius: 999px;
+  border-color: var(--dp-second);
+  background: var(--dp-second-soft);
+  color: var(--dp-second);
+}
+
+.pub-dapura .dp-stepper-wrap > div input {
+  font-weight: 700;
+  color: var(--dp-ink);
+}
+
+.pub-dapura .dp-modal-wrap dialog {
+  border-radius: 1.5rem 1.5rem 0 0;
+  font-family: var(--dp-sans);
+  color: var(--dp-ink);
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-line);
+}
+
+@media (min-width: 640px) {
+  .pub-dapura .dp-modal-wrap dialog {
+    border-radius: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-dapura .dp-card-img,
+  .pub-dapura .dp-btn {
+    transition: none;
+  }
+}
