@@ -8,4 +8,5 @@ Demo photos from Unsplash, used under the [Unsplash License](https://unsplash.co
 - `lapis-legit.webp`: [achmad adi wiratama](https://unsplash.com/@addiwiratama), [original](https://unsplash.com/photos/hkIL17bFHPw)
 - `pastel-ayam.webp`: [Ana Beatriz](https://unsplash.com/@dori382), [original](https://unsplash.com/photos/7ntwSjz8HZE)
 - `tampah-jajan-pasar.webp`: [wafieq akmal](https://unsplash.com/@wafieqakmal), [original](https://unsplash.com/photos/7q4sipu2UG0)
-- `dapur.webp`: [Fabrizio Magoni](https://unsplash.com/@fabmag), [original](https://unsplash.com/photos/boaDpmC-_Xo)
+
+Generated with Z-Image Turbo, showing no real food or places: `hero-spread.webp`, `dapur.webp`. Replace them with photos of your own business.
